@@ -1,0 +1,97 @@
+.estimate__body--collapsed {
+  display: none;
+}
+.estimate__body {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--color-text);
+  box-shadow: 0 0 12px rgba(242, 71, 64, 0.25);
+}
+.workspace__sidebar {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+}
+.estimate__header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.estimate__toggle {
+  border: 1px solid var(--color-text);
+  border-radius: 6px;
+  padding: 15px 10px;
+  background-color: var(--color-text);
+  color: var(--color-background-light);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border 0.3s ease;
+}
+.estimate__toggle:hover {
+  border: 1px solid var(--color-text);
+  background-color: var(--color-background-light);
+  color: var(--color-text);
+}
+.estimate__toggle:active {
+  background-color: var(--color-text);
+  color: var(--color-background-light);
+}
+.estimate__list {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-light) var(--color-background-light);
+  overflow-y: auto;
+  max-height: 45vh;
+  padding-right: 10px;
+}
+.estimate__item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0px;
+  border-bottom: 1px solid var(--color-text-light);
+}
+.estimate__item-remove {
+  text-align: center;
+  height: 20px;
+  width: 20px;
+  flex-shrink: 0;
+  border-style: none;
+  border-radius: 6px;
+  background-color: var(--color-text);
+  color: var(--color-background-light);
+}
+.estimate__item-remove:active {
+  background-color: var(--color-background-light);
+  color: var(--color-text);
+}
+.estimate__item-price {
+  max-width: 90px;
+  flex-shrink: 0;
+}
+.estimate__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.estimate__copy-btn {
+  border: 1px solid var(--color-text);
+  border-radius: 6px;
+  padding: 15px 10px;
+  background-color: var(--color-text);
+  color: var(--color-background-light);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border 0.3s ease;
+}
+.estimate__copy-btn:hover {
+  border: 1px solid var(--color-text);
+  background-color: var(--color-background-light);
+  color: var(--color-text);
+}
+.estimate__copy-btn:active {
+  background-color: var(--color-text);
+  color: var(--color-background-light);
+}

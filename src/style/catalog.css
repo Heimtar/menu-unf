@@ -1,0 +1,11 @@
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.catalog__item{
+  border-radius: 8px;
+  border: 1px solid var(--color-text);
+  box-shadow: 0 0 12px rgba(242, 71, 64, 0.25);
+  padding: 10px;
+}

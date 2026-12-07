@@ -1,0 +1,45 @@
+:root {
+  --color-background: #f6f6f6;
+  --color-background-light: #fff;
+  --color-text: #f24740;
+  --color-text-light: #fcd3d1;
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+.workspace__container,
+.header__container,
+.footer__container {
+  max-width: 1100px;
+  width: 100%;
+}
+
+.header,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.footer,
+.header {
+  background-color: var(--color-background);
+}
+.header {
+  height: 80px;
+  padding: 10px 0;
+}
+.workspace {
+  display: flex;
+  flex: 1;
+  background-color: var(--color-background-light);
+  padding: 20px 0;
+}
+.footer {
+  height: 80px;
+  padding: 10px 0;
+}
