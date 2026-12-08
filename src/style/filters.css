@@ -11,7 +11,7 @@
   flex-wrap: wrap;
   gap: 10px;
 }
-.filters__all,
+
 .filters__tab {
   padding: 10px 15px;
   max-height: 40px;
@@ -19,8 +19,8 @@
   border-radius: 8px;
   flex-shrink: 0;
 }
-.filters__all:active,
-.filters__tab:active {
+
+.filters__tab--active {
   background-color: var(--color-text);
   color: var(--color-background-light);
 }
@@ -34,4 +34,7 @@
   outline: none;
   border: 1px solid var(--color-text);
   box-shadow: 0 0 12px rgba(242, 71, 64, 0.25);
+}
+.catalog__empty{
+  padding: 10px;
 }

@@ -3,6 +3,7 @@
   --color-background-light: #fff;
   --color-text: #f24740;
   --color-text-light: #fcd3d1;
+  --color-background-done: #16A34A;
 }
 .page {
   display: flex;

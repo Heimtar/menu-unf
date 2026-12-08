@@ -75,7 +75,7 @@
   flex-direction: column;
   gap: 10px;
 }
-.estimate__copy-btn {
+.estimate__send-btn {
   border: 1px solid var(--color-text);
   border-radius: 6px;
   padding: 15px 10px;
@@ -86,12 +86,12 @@
     color 0.3s ease,
     border 0.3s ease;
 }
-.estimate__copy-btn:hover {
+.estimate__send-btn:hover {
   border: 1px solid var(--color-text);
   background-color: var(--color-background-light);
   color: var(--color-text);
 }
-.estimate__copy-btn:active {
+.estimate__send-btn:active {
   background-color: var(--color-text);
   color: var(--color-background-light);
 }
