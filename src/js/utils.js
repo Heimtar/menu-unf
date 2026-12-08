@@ -27,7 +27,7 @@ export function filterServices(services, state) {
     return matchesType && matchesSearch;
   });
 }
-// Собирает красивый текст сметы для отправки в Telegram / WhatsApp
+
 export function formatEstimateForClipboard(selectedServices, totalSum, hasPriceFrom) {
   // 1. Формируем нумерованный список услуг (1. Название — от 36 000 ₽)
   const lines = selectedServices.map((service, index) => {
