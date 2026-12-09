@@ -17,7 +17,10 @@
         <h1 class="header__title">Меню услуг</h1>
         <p class="header__subtitle">Доработки с понятной ценой</p>
       </div>
-      <a href="tel:+74951505715" class="header__phone">+7 (495) 150-57-15</a>
+      <div class="header__actions">
+        <button type="button" class="header__request-btn">Не нашли нужную задачу?</button>
+        <a href="tel:+74951505715" class="header__phone">+7 (495) 150-57-15</a>
+      </div>
     </div>
 
   </header>
@@ -32,6 +35,7 @@
         <section class="filters">
           <div class="filters__tabs">
             <button type="button" class="filters__tab filters__tab--active" data-type="ВСЕ">ВСЕ</button>
+            <button type="button" class="filters__tab" data-type="popular">Популярное!</button>
             <button type="button" class="filters__tab" data-type="расширение">Расширение</button>
             <button type="button" class="filters__tab" data-type="настройка">Настройка</button>
             <button type="button" class="filters__tab" data-type="сервис">Сервис</button>
@@ -61,12 +65,7 @@
 
         <div class="estimate__body estimate__body--collapsed">
           <ul class="estimate__list">
-            <!-- <li class="estimate__item">
-              <span class="estimate__item-name">НАЗВАНИЕ НАСТРОЙКИ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-                pulvinar felis ac magna suscipit</span>
-              <span class="estimate__item-price">22 500 руб</span>
-              <button type="button" class="estimate__item-remove">Х</button>
-            </li> -->
+
           </ul>
         </div>
         <div class="estimate__footer">
@@ -90,6 +89,32 @@
       </p>
     </div>
   </footer>
+  <!-- Диалоговое окно -->
+  <dialog class="modal" id="request-modal">
+    <div class="modal__content">
+      <div class="modal__header">
+        <h2 class="modal__title">Оценка индивидуальной задачи</h2>
+        <button type="button" class="modal__close" aria-label="Закрыть">X</button>
+      </div>
+
+      <form class="modal__form">
+        <label class="modal__field">
+          <span class="modal__label">Какая у вас конфигурация 1С? *</span>
+          <input type="text" name="config" class="modal__input" value="1С:УНФ"
+            placeholder="Например: 1С:УНФ 3.0, базовая / ПРОФ / Фреш" required />
+        </label>
+
+        <label class="modal__field">
+          <span class="modal__label">Опишите, что нужно настроить или доработать *</span>
+          <textarea name="task" class="modal__textarea" rows="4"
+            placeholder="Опишите задачу своими словами: какой процесс хотим автоматизировать или какая есть проблема..."
+            required></textarea>
+        </label>
+
+        <button type="submit" class="modal__submit">Отправить задачу на почту</button>
+      </form>
+    </div>
+  </dialog>
 
   <script type="module" src="/src/main.js"></script>
 </body>

@@ -24,6 +24,11 @@ const estimateCount = document.querySelector(".estimate__count");
 const estimateTotal = document.querySelector(".estimate__total");
 const estimateSendBtn = document.querySelector(".estimate__send-btn");
 
+const openModalBtn = document.querySelector(".header__request-btn");
+const requestModal = document.querySelector("#request-modal");
+const closeModalBtn = requestModal.querySelector(".modal__close");
+const modalForm = requestModal.querySelector(".modal__form");
+
 const MANAGER_EMAIL = "rssamagin@itsvsem.ru";
 
 function renderCatalog(items) {
@@ -42,11 +47,18 @@ function renderCatalog(items) {
         ? "service-card__btn service-card__btn--added"
         : "service-card__btn";
       const btnText = isSelected ? "В смете ✓" : "Добавить";
+      const popularBadgeHTML = service.isPopular
+        ? '<span class="service-card__badge service-card__badge--popular">ПОПУЛЯРНОЕ</span>'
+        : "";
       return `
         <article class="catalog__item service-card">
-          <span class="service-card__badge">${service.type}</span>
+          <div class="service-card__badge-container">
+            <span class="service-card__badge">${service.type}</span>
+            ${popularBadgeHTML}
+          </div>
           <h2 class="service-card__title">${service.title}</h2>
           <p class="service-card__desc">${service.description}</p>
+          <h4 class="service-card__value-desc">Выгода:</h4>
           <div class="service-card__value">${service.value}</div>
           <div class="service-card__footer">
             <span class="service-card__price">${formatPrice(service.price, service.isPriceFrom)}</span>
@@ -208,6 +220,58 @@ estimateSendBtn.addEventListener("click", () => {
 
   // 5. Команда браузеру "перейти по этой ссылке" — это запустит почтовый клиент с готовым черновиком
   window.location.href = mailtoLink;
+});
+
+// 1. Открытие модалки при клике на кнопку "Описать задачу"
+openModalBtn.addEventListener("click", () => {
+  // Встроенный метод тега <dialog> — открывает окно поверх всего с затемнением фона
+  requestModal.showModal();
+});
+
+// 2. Закрытие по клику на крестик
+closeModalBtn.addEventListener("click", () => {
+  requestModal.close();
+});
+
+// 3. Закрытие по клику на темный фон (мимо белого окна)
+requestModal.addEventListener("click", (event) => {
+  // Когда кликают по фону ::backdrop, event.target указывает на сам тег <dialog>
+  if (event.target === requestModal) {
+    requestModal.close();
+  }
+});
+
+// 4. Отправка формы на почту
+modalForm.addEventListener("submit", (event) => {
+  // Обязательно отменяем стандартную перезагрузку страницы при отправке формы!
+  event.preventDefault();
+
+  // FormData автоматически собирает значения всех полей формы по их атрибуту name="..."
+  const formData = new FormData(modalForm);
+  const config = formData.get("config").trim();
+  const task = formData.get("task").trim();
+
+  // Собираем текст письма из строк
+  const subject = `Индивидуальная задача (${config})`;
+  const bodyLines = [
+    "Здравствуйте! Нужна оценка индивидуальной задачи по 1С.",
+    "",
+    `Конфигурация: ${config}`,
+    `Описание задачи:\n${task}`,
+  ];
+
+  const body = bodyLines.join("\n");
+
+  // Кодируем и запускаем почтовый клиент (используем твой MANAGER_EMAIL из начала файла)
+  const mailtoLink = `mailto:${MANAGER_EMAIL}?subject=${encodeURIComponent(
+    subject,
+  )}&body=${encodeURIComponent(body)}`;
+
+  window.location.href = mailtoLink;
+
+  // Очищаем форму (вернет значение по умолчанию "1С:УНФ") и закрываем модалку
+  modalForm.reset();
+  requestModal.close();
 });
 
 // Первичная отрисовка при открытии страницы

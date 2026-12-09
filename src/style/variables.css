@@ -3,7 +3,9 @@
   --color-background-light: #fff;
   --color-text: #f24740;
   --color-text-light: #fcd3d1;
-  --color-background-done: #16A34A;
+  --color-background-done: #73c892;
+  --color-text-popular: #e8f6ed;
+  --color-modal-back: rgba(0, 0, 0, 0.5);
 }
 .page {
   display: flex;

@@ -6,10 +6,17 @@
 .service-card__footer {
   margin-top: auto;
 }
+.service-card__badge-container {
+  display: flex;
+  gap: 8px;
+}
 .service-card__badge {
   border-radius: 4px;
   background-color: var(--color-text-light);
   padding: 2px 10px;
+}
+.service-card__badge--popular {
+  background-color: var(--color-background-done);
 }
 .service-card__footer {
   display: flex;

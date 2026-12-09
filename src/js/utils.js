@@ -13,7 +13,9 @@ export function filterServices(services, state) {
     // Если выбрано 'ВСЕ' — подходит любая услуга (true).
     // Иначе проверяем, совпадает ли тип услуги с выбранной вкладкой.
     const matchesType =
-      state.currentType === 'ВСЕ' || service.type === state.currentType;
+      state.currentType === "ВСЕ" ||
+      (state.currentType === "popular" && service.isPopular) ||
+      service.type === state.currentType;
 
     // 2. Проверяем поиск:
     // Ищем введенное слово И в названии (title), И в ценности (value).
